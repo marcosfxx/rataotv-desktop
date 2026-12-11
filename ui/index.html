@@ -18,9 +18,28 @@
     <main class="shell">
       <header class="topbar">
         <div class="brand">
-          <img class="brand-mark" src="brand-icon.png" width="46" height="46" alt="" />
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-screen" x1="7" y1="6" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4f8dff" />
+                  <stop offset="1" stop-color="#72e4ff" />
+                </linearGradient>
+                <linearGradient id="brand-shine" x1="12" y1="11" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff" stop-opacity=".32" />
+                  <stop offset=".55" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M17.5 5.5h15a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-15a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-screen)" opacity=".3" />
+              <path d="M11.5 16.5h17a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-17a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-screen)" />
+              <path d="M11.5 16.5h17a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-17a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-shine)" />
+              <path d="m17 22.2 9 5.3-9 5.3V22.2Z" fill="#06101f" />
+              <path d="M35.7 4.2 37 7l2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3L34.4 7l1.3-2.8Z" fill="#a9f2ff" />
+              <circle cx="34.5" cy="32.5" r="3.1" fill="#ff6d66" stroke="#07101f" stroke-width="1.8" />
+            </svg>
+          </span>
           <div class="brand-text">
-            <span class="brand-name">RatãoTV</span>
+            <span class="brand-name">RatãoTV<span class="brand-dot">.</span></span>
             <span class="brand-sub">Desktop para Windows</span>
           </div>
         </div>
@@ -31,7 +50,26 @@
 
       <section class="layout">
         <div class="intro">
-          <img class="launch-logo" src="brand-icon.png" width="86" height="86" alt="" />
+          <span class="launch-logo" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-screen-lg" x1="7" y1="6" x2="37" y2="39" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4f8dff" />
+                  <stop offset="1" stop-color="#72e4ff" />
+                </linearGradient>
+                <linearGradient id="brand-shine-lg" x1="12" y1="11" x2="31" y2="33" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fff" stop-opacity=".32" />
+                  <stop offset=".55" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M17.5 5.5h15a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-15a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-screen-lg)" opacity=".3" />
+              <path d="M11.5 16.5h17a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-17a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-screen-lg)" />
+              <path d="M11.5 16.5h17a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-17a6 6 0 0 1-6-6v-10a6 6 0 0 1 6-6Z" fill="url(#brand-shine-lg)" />
+              <path d="m17 22.2 9 5.3-9 5.3V22.2Z" fill="#06101f" />
+              <path d="M35.7 4.2 37 7l2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3L34.4 7l1.3-2.8Z" fill="#a9f2ff" />
+              <circle cx="34.5" cy="32.5" r="3.1" fill="#ff6d66" stroke="#07101f" stroke-width="1.8" />
+            </svg>
+          </span>
           <p class="eyebrow">RUST · TAURI · WINDOWS</p>
           <h1>RatãoTV Desktop<span class="gradient">.</span></h1>
           <p class="lede">
@@ -119,7 +157,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
                 Configuração em <code>%APPDATA%</code>
               </span>
-              <span>v<span id="appVersion">1.0.5</span></span>
+              <span>v<span id="appVersion">1.0.6</span></span>
             </div>
           </section>
 
