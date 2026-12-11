@@ -167,10 +167,11 @@ fn navigation_allowed(app: &AppHandle, target: &Url) -> bool {
   if matches!(target.scheme(), "http" | "https") {
     let allowed = {
       let state = app.state::<AppState>();
-      match state.config.lock() {
+      let result = match state.config.lock() {
         Ok(config) => is_allowed_site(&config, target),
         Err(_) => false,
-      }
+      };
+      result
     };
 
     if allowed {
@@ -535,10 +536,11 @@ fn open_external(app: AppHandle, url: String) -> Result<(), String> {
 
   let same_site = {
     let state = app.state::<AppState>();
-    match state.config.lock() {
+    let result = match state.config.lock() {
       Ok(config) => is_allowed_site(&config, &target),
       Err(_) => false,
-    }
+    };
+    result
   };
 
   if same_site {
