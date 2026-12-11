@@ -334,7 +334,7 @@ fn open_setup_window(app: &AppHandle) -> tauri::Result<()> {
   }
   WebviewWindowBuilder::new(app, "setup", WebviewUrl::App(SETUP_PAGE.into()))
     .title("RatãoTV — Configurações")
-    .inner_size(760.0, 700.0)
+    .inner_size(820.0, 880.0)
     .min_inner_size(620.0, 560.0)
     .center()
     .theme(Some(Theme::Dark))

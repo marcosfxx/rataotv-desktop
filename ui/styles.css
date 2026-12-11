@@ -815,14 +815,14 @@ kbd {
 
 /* Launcher 2026: uma coluna limpa, marca grande e configurações avançadas */
 .shell { max-width: 860px; }
-.layout { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 760px; margin: 0 auto; padding-bottom: 28px; }
+.layout { display: flex; flex-direction: column; align-items: center; gap: 20px; max-width: 760px; margin: 0 auto; padding-bottom: 22px; }
 .intro { max-width: 620px; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.launch-logo { width: 86px; height: 86px; margin-bottom: 18px; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(126,168,255,.2), 0 0 50px rgba(79,141,255,.18); }
+.launch-logo { width: 76px; height: 76px; margin-bottom: 14px; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(126,168,255,.2), 0 0 50px rgba(79,141,255,.18); }
 .intro .eyebrow { justify-content: center; }
-.intro h1 { font-size: clamp(38px, 6vw, 56px); letter-spacing: -.07em; line-height: .96; margin-top: 10px; }
+.intro h1 { font-size: clamp(34px, 5.2vw, 46px); letter-spacing: -.06em; line-height: .98; margin-top: 8px; }
 .intro h1 .gradient { display: inline; }
-.lede { max-width: 54ch; margin: 17px auto 0; font-size: 12.5px; line-height: 1.7; }
-.launch-highlights { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 20px; }
+.lede { max-width: 56ch; margin: 12px auto 0; font-size: 12px; line-height: 1.65; }
+.launch-highlights { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 14px; }
 .launch-highlights span { padding: 6px 10px; border: 1px solid rgba(126,168,255,.16); border-radius: 999px; color: #b7c9e4; background: rgba(126,168,255,.055); font-size: 9px; font-weight: 600; }
 .panel-column { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; }
 .shortcuts { justify-content: center; }

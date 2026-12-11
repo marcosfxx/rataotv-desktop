@@ -1,6 +1,6 @@
 [package]
 name = "rataotv-desktop"
-version = "1.0.4"
+version = "1.0.5"
 description = "RatãoTV para Windows — watch party multistream no desktop"
 authors = ["RatãoTV"]
 edition = "2021"
