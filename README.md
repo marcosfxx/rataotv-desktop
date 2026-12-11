@@ -55,8 +55,8 @@ comandos do CLI.
 ### Saída esperada do build
 
 ```
-src-tauri/target/release/bundle/nsis/RatãoTV_1.0.0_x64-setup.exe
-src-tauri/target/release/bundle/msi/RatãoTV_1.0.0_x64_pt-BR.msi
+src-tauri/target/release/bundle/nsis/RatãoTV_1.0.3_x64-setup.exe
+src-tauri/target/release/bundle/msi/RatãoTV_1.0.3_x64_pt-BR.msi
 ```
 
 Os nomes podem variar conforme o WiX/NSIS e o idioma configurado. O MSI está

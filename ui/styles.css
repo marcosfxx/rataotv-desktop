@@ -812,3 +812,25 @@ kbd {
 .button-compact { min-height: 42px; padding: 0 13px; font-size: 10px; }
 .cache-settings .hint { margin-top: 7px; }
 .cache-settings .status { margin-top: 5px; }
+
+/* Launcher 2026: uma coluna limpa, marca grande e configurações avançadas */
+.shell { max-width: 860px; }
+.layout { display: flex; flex-direction: column; align-items: center; gap: 26px; max-width: 760px; margin: 0 auto; padding-bottom: 28px; }
+.intro { max-width: 620px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.launch-logo { width: 86px; height: 86px; margin-bottom: 18px; border-radius: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(126,168,255,.2), 0 0 50px rgba(79,141,255,.18); }
+.intro .eyebrow { justify-content: center; }
+.intro h1 { font-size: clamp(38px, 6vw, 56px); letter-spacing: -.07em; line-height: .96; margin-top: 10px; }
+.intro h1 .gradient { display: inline; }
+.lede { max-width: 54ch; margin: 17px auto 0; font-size: 12.5px; line-height: 1.7; }
+.launch-highlights { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 20px; }
+.launch-highlights span { padding: 6px 10px; border: 1px solid rgba(126,168,255,.16); border-radius: 999px; color: #b7c9e4; background: rgba(126,168,255,.055); font-size: 9px; font-weight: 600; }
+.panel-column { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 12px; }
+.shortcuts { justify-content: center; }
+.footer { max-width: 760px; margin: 0 auto; }
+@media (max-width: 700px) {
+  .shell { padding: 22px 16px 28px; }
+  .layout { gap: 20px; }
+  .intro h1 { font-size: 40px; }
+  .launch-logo { width: 72px; height: 72px; }
+  .panel { padding: 18px; }
+}

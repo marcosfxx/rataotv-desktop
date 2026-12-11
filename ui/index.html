@@ -31,52 +31,17 @@
 
       <section class="layout">
         <div class="intro">
-          <p class="eyebrow">CONECTE SEU SERVIDOR</p>
-          <h1>Sua watch party,<br /><span class="gradient">agora no desktop.</span></h1>
+          <img class="launch-logo" src="brand-icon.png" width="86" height="86" alt="" />
+          <p class="eyebrow">RUST · TAURI · WINDOWS</p>
+          <h1>RatãoTV Desktop<span class="gradient">.</span></h1>
           <p class="lede">
-            O RatãoTV abre o site hospedado do seu servidor na mesma origem. Assim,
-            login, sessão IPTV, amigos e o histórico “Continuar assistindo” continuam
-            funcionando — sem chamadas entre origens e sem duplicar contas.
+            O app já abre conectado ao servidor padrão. Use esta tela só quando precisar
+            trocar o endereço ou o cache local. Login, sessão IPTV, amigos e histórico
+            continuam no site, na mesma origem.
           </p>
 
-          <ul class="feature-list">
-            <li>
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" /><path d="M9 12h6" /></svg>
-              </span>
-              <div>
-                <strong>Mesma origem, mesma sessão</strong>
-                <span>Cookies HttpOnly do site continuam valendo dentro da janela do app.</span>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
-              </span>
-              <div>
-                <strong>Feito para a tela grande</strong>
-                <span>Janela de 1280×800, mínimo 1024×640, tema escuro e tela cheia com F11.</span>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7" /><path d="M21 3 11 13" /><path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5" /></svg>
-              </span>
-              <div>
-                <strong>Links oficiais no navegador</strong>
-                <span>YouTube, Twitch, Kick e outros domínios externos abrem no navegador do sistema.</span>
-              </div>
-            </li>
-            <li>
-              <span class="feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /></svg>
-              </span>
-              <div>
-                <strong>Servidor na bandeja</strong>
-                <span>Abrir, recarregar, alternar tela cheia e sair sem perder o foco do que está assistindo.</span>
-              </div>
-            </li>
-          </ul>
+          <div class="launch-highlights"><span>Cache local configurável</span><span>Abre o site direto</span><span>Atualizações no app</span></div>
+
         </div>
 
         <div class="panel-column">
@@ -110,8 +75,8 @@
               <p class="hint" id="urlHint">Aceita apenas http:// ou https://. Ex.: http://localhost:3001</p>
 
               <div class="suggestions" aria-label="Sugestões de servidor">
-                <button class="chip" type="button" data-url="http://localhost:3001">
-                  <span class="chip-dot" aria-hidden="true"></span> Local · :3001
+                <button class="chip" type="button" data-url="http://100.102.171.2:5173">
+                  <span class="chip-dot" aria-hidden="true"></span> Tailscale · atual
                 </button>
                 <button class="chip" type="button" data-url="https://app.rataotv.example">
                   <span class="chip-dot chip-dot-prod" aria-hidden="true"></span> Produção

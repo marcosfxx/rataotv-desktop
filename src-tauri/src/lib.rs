@@ -14,6 +14,7 @@ use tauri_plugin_opener::OpenerExt;
 
 const MAIN_WINDOW: &str = "main";
 const SETUP_PAGE: &str = "index.html";
+const DEFAULT_SERVER: &str = "http://100.102.171.2:5173";
 const APP_QUERY_KEY: &str = "app";
 const APP_QUERY_VALUE: &str = "desktop";
 const MAX_RECENT: usize = 6;
@@ -324,6 +325,24 @@ fn set_and_report_fullscreen(window: &WebviewWindow, fullscreen: bool) -> Result
   Ok(())
 }
 
+fn open_setup_window(app: &AppHandle) -> tauri::Result<()> {
+  if let Some(window) = app.get_webview_window("setup") {
+    let _ = window.unminimize();
+    let _ = window.show();
+    let _ = window.set_focus();
+    return Ok(());
+  }
+  WebviewWindowBuilder::new(app, "setup", WebviewUrl::App(SETUP_PAGE.into()))
+    .title("RatãoTV — Configurações")
+    .inner_size(760.0, 700.0)
+    .min_inner_size(620.0, 560.0)
+    .center()
+    .theme(Some(Theme::Dark))
+    .devtools(cfg!(debug_assertions))
+    .build()?;
+  Ok(())
+}
+
 fn show_main_window(app: &AppHandle) {
   if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
     let _ = window.unminimize();
@@ -338,6 +357,11 @@ fn handle_tray_menu(app: &AppHandle, id: &str) {
     "tray-reload" => {
       if let Some(window) = app.get_webview_window(MAIN_WINDOW) {
         let _ = window.reload();
+      }
+    }
+    "tray-settings" => {
+      if let Err(error) = open_setup_window(app) {
+        eprintln!("Não foi possível abrir as configurações: {error}");
       }
     }
     "tray-fullscreen" => {
@@ -356,12 +380,13 @@ fn setup_tray(app: &AppHandle) -> tauri::Result<()> {
   let open = MenuItem::with_id(app, "tray-open", "Abrir", true, None::<&str>)?;
   let reload = MenuItem::with_id(app, "tray-reload", "Recarregar", true, None::<&str>)?;
   let fullscreen = MenuItem::with_id(app, "tray-fullscreen", "Tela cheia", true, None::<&str>)?;
+  let settings = MenuItem::with_id(app, "tray-settings", "Servidor e cache…", true, None::<&str>)?;
   let quit = MenuItem::with_id(app, "tray-quit", "Sair", true, None::<&str>)?;
   let separator = PredefinedMenuItem::separator(app)?;
 
   let menu = Menu::with_items(
     app,
-    &[&open, &reload, &fullscreen, &separator, &quit],
+    &[&open, &reload, &fullscreen, &settings, &separator, &quit],
   )?;
 
   let icon = tauri::image::Image::from_bytes(TRAY_ICON)?;
@@ -429,6 +454,9 @@ fn connect_server(
 
   let view = config_view(&app, &snapshot);
   navigate_to_server(&app, &server)?;
+  if let Some(setup) = app.get_webview_window("setup") {
+    let _ = setup.close();
+  }
   Ok(view)
 }
 
@@ -571,7 +599,12 @@ pub fn run() {
     .setup(|app| {
       let handle = app.handle().clone();
       let config_path = resolve_config_path(&handle)?;
-      let config = load_config(&config_path);
+      let mut config = load_config(&config_path);
+      if config.server_url.is_none() {
+        config.server_url = Some(DEFAULT_SERVER.to_string());
+        config.updated_at = Some(now_secs());
+        let _ = save_config(&config_path, &config);
+      }
       let cache_dir = config
         .cache_dir
         .as_deref()
@@ -580,6 +613,12 @@ pub fn run() {
       let _ = fs::create_dir_all(&cache_dir);
       #[cfg(target_os = "windows")]
       std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", &cache_dir);
+      let initial_server = config
+        .server_url
+        .clone()
+        .unwrap_or_else(|| DEFAULT_SERVER.to_string());
+      let initial_url = site_url(&initial_server)
+        .map_err(|error| std::io::Error::new(std::io::ErrorKind::Other, error))?;
 
       app.manage(AppState {
         config: Mutex::new(config),
@@ -592,7 +631,7 @@ pub fn run() {
       let window = WebviewWindowBuilder::new(
         app,
         MAIN_WINDOW,
-        WebviewUrl::App(SETUP_PAGE.into()),
+        WebviewUrl::External(initial_url),
       )
       .title("RatãoTV")
       .inner_size(1280.0, 800.0)

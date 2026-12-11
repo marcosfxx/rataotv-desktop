@@ -29,7 +29,7 @@
   var saveCacheButton = document.getElementById('saveCacheButton');
   var field = input ? input.closest('.field') : null;
 
-  var DEFAULT_SERVER = 'http://localhost:3001';
+  var DEFAULT_SERVER = 'http://100.102.171.2:5173';
   var resetArmed = false;
   var resetTimer = null;
 
