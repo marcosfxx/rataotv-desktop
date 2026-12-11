@@ -1,0 +1,10 @@
+# Permissões de configuração do shell — disponíveis apenas na tela inicial.
+[[permission]]
+identifier = "allow-shell-config"
+description = "Permite ler e alterar a configuração do servidor na tela inicial do app."
+commands.allow = [
+  "get_config",
+  "connect_server",
+  "set_cache_dir",
+  "reset_server",
+]

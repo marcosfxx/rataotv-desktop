@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-site-shell",
+  "description": "Permite que o site configurado use apenas os atalhos do shell (tela cheia, recarregar e links externos). Não concede leitura/escrita da configuração, arquivos ou plugins de sistema.",
+  "windows": ["main"],
+  "local": false,
+  "remote": {
+    "urls": ["http://*:*", "https://*:*"]
+  },
+  "permissions": [
+    "core:window:allow-is-fullscreen",
+    "allow-shell-runtime"
+  ]
+}

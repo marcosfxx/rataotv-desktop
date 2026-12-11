@@ -1,0 +1,10 @@
+# Permissões de runtime — usadas pela tela inicial e pelo site configurado.
+[[permission]]
+identifier = "allow-shell-runtime"
+description = "Permite atalhos de shell: recarregar, tela cheia e abrir links externos."
+commands.allow = [
+  "reload_app",
+  "toggle_fullscreen",
+  "is_fullscreen",
+  "open_external",
+]

@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "local-setup-shell",
+  "description": "Permissões da tela local de configuração do RatãoTV (conteúdo embutido no app).",
+  "windows": ["main"],
+  "local": true,
+  "permissions": [
+    "core:default",
+    "allow-shell-config",
+    "allow-shell-runtime"
+  ]
+}

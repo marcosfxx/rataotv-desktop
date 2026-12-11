@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>RatãoTV — Configurar desktop</title>
+    <link rel="icon" type="image/png" href="brand-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-glow ambient-glow-a"></span>
+      <span class="ambient-glow ambient-glow-b"></span>
+      <span class="ambient-grid"></span>
+    </div>
+
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="brand-icon.png" width="46" height="46" alt="" />
+          <div class="brand-text">
+            <span class="brand-name">RatãoTV</span>
+            <span class="brand-sub">Desktop para Windows</span>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="pill" id="runtimeBadge">TAURI · WINDOWS</span>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div class="intro">
+          <p class="eyebrow">CONECTE SEU SERVIDOR</p>
+          <h1>Sua watch party,<br /><span class="gradient">agora no desktop.</span></h1>
+          <p class="lede">
+            O RatãoTV abre o site hospedado do seu servidor na mesma origem. Assim,
+            login, sessão IPTV, amigos e o histórico “Continuar assistindo” continuam
+            funcionando — sem chamadas entre origens e sem duplicar contas.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" /><path d="M9 12h6" /></svg>
+              </span>
+              <div>
+                <strong>Mesma origem, mesma sessão</strong>
+                <span>Cookies HttpOnly do site continuam valendo dentro da janela do app.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+              </span>
+              <div>
+                <strong>Feito para a tela grande</strong>
+                <span>Janela de 1280×800, mínimo 1024×640, tema escuro e tela cheia com F11.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7" /><path d="M21 3 11 13" /><path d="M20 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5" /></svg>
+              </span>
+              <div>
+                <strong>Links oficiais no navegador</strong>
+                <span>YouTube, Twitch, Kick e outros domínios externos abrem no navegador do sistema.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18" /><circle cx="12" cy="12" r="9" /></svg>
+              </span>
+              <div>
+                <strong>Servidor na bandeja</strong>
+                <span>Abrir, recarregar, alternar tela cheia e sair sem perder o foco do que está assistindo.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-column">
+          <section class="panel" aria-labelledby="connectTitle">
+            <div class="panel-head">
+              <div>
+                <h2 id="connectTitle">Abrir RatãoTV</h2>
+                <p>Informe o endereço do servidor que já hospeda o site.</p>
+              </div>
+              <span class="panel-badge" id="savedBadge" hidden>Salvo</span>
+            </div>
+
+            <form id="connectForm" novalidate>
+              <label class="field-label" for="serverUrl">URL do servidor</label>
+              <div class="field">
+                <span class="field-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+                </span>
+                <input
+                  id="serverUrl"
+                  name="serverUrl"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  placeholder="https://app.rataotv.example"
+                  aria-describedby="urlHint status"
+                />
+              </div>
+              <p class="hint" id="urlHint">Aceita apenas http:// ou https://. Ex.: http://localhost:3001</p>
+
+              <div class="suggestions" aria-label="Sugestões de servidor">
+                <button class="chip" type="button" data-url="http://localhost:3001">
+                  <span class="chip-dot" aria-hidden="true"></span> Local · :3001
+                </button>
+                <button class="chip" type="button" data-url="https://app.rataotv.example">
+                  <span class="chip-dot chip-dot-prod" aria-hidden="true"></span> Produção
+                </button>
+              </div>
+
+              <button class="button button-primary" id="connectButton" type="submit">
+                <span class="button-spinner" aria-hidden="true"></span>
+                <span class="button-label">Abrir RatãoTV</span>
+                <svg class="button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+
+              <button class="button button-ghost" id="resetButton" type="button" hidden>
+                Esquecer servidor salvo
+              </button>
+
+              <p class="status" id="status" role="status" aria-live="polite"></p>
+
+              <div class="cache-settings">
+                <label class="field-label" for="cacheDir">Pasta de cache do app</label>
+                <div class="cache-field">
+                  <input id="cacheDir" type="text" spellcheck="false" autocomplete="off" placeholder="D:\RatãoTV\cache" />
+                  <button class="button button-ghost button-compact" id="saveCacheButton" type="button">Salvar</button>
+                </div>
+                <p class="hint" id="cacheHint">O cache de imagens, players e páginas fica nesta pasta. Alterações valem no próximo início do app.</p>
+                <p class="status" id="cacheStatus" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
+            <div class="recents" id="recents" hidden>
+              <div class="recents-head">
+                <span>Servidores recentes</span>
+                <span class="recents-count" id="recentsCount"></span>
+              </div>
+              <div class="recent-list" id="recentList"></div>
+            </div>
+
+            <div class="panel-foot">
+              <span class="foot-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+                Configuração em <code>%APPDATA%</code>
+              </span>
+              <span>v<span id="appVersion">1.0.0</span></span>
+            </div>
+          </section>
+
+          <aside class="shortcuts" aria-label="Atalhos">
+            <div class="shortcut"><kbd>F11</kbd><span>Tela cheia</span></div>
+            <div class="shortcut"><kbd>Ctrl</kbd><kbd>R</kbd><span>Recarregar</span></div>
+            <div class="shortcut"><kbd>Esc</kbd><span>Sair da tela cheia</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>RatãoTV · seu squad, todas as telas</span>
+        <span class="footer-muted">O app não retransmite conteúdo das plataformas. Use o servidor que você já administra.</span>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
